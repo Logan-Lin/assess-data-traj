@@ -5,6 +5,8 @@
 \usepackage{newtxtext, newtxmath}
 \usepackage[margin=1in]{geometry}
 \usepackage{graphicx}
+\usepackage{wrapfig}
+\usepackage{caption}
 \usepackage[hidelinks]{hyperref}
 \usepackage[numbers]{natbib}
 
@@ -35,7 +37,16 @@ This project aims to bring a data-centric perspective to trajectory ML, studying
 
 \section*{Background}
 
-A trajectory is a sequence of points in the form of time-stamped locations that captures the movement of an object.
+\begin{wrapfigure}[16]{r}{0.41\textwidth}
+  \vspace{-\baselineskip}
+  \raggedleft
+  \includegraphics[width=0.38\textwidth]{figures/trajectory.pdf}
+  \captionsetup{width=0.38\textwidth, justification=centering}
+  \caption{Example of a vehicle trajectory on a road network.}
+  \label{fig:trajectory}
+\end{wrapfigure}
+
+A trajectory is a sequence of points in the form of time-stamped locations that captures the movement of an object (see Figure~\ref{fig:trajectory}).
 Prominent settings include vehicles traveling in road networks and vessels traveling at sea.
 Trajectories support a range of tasks, including location forecasting~\cite{kong2018hst}, location refinement~\cite{wei2024diffrntraj, gong2025stcdm}, travel time estimation~\cite{wang2018tte}, and movement anomaly detection~\cite{liu2020online}.
 
