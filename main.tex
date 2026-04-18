@@ -14,7 +14,7 @@
   \and
   Yan Lin (lyan@cs.aau.dk)
 }
-\date{}
+\date{April 2026}
 
 \begin{document}
 
@@ -22,52 +22,54 @@
 
 \section*{Motivation}
 
-Research in trajectory machine learning has long been focused on developing more performant algorithms.
-The dominant approach is to refine neural network architectures to achieve incremental performance gains over existing models.
-This trend yields diminishing returns, and it becomes increasingly difficult to motivate new model-centric contributions.
+Research in trajectory machine learning (ML) focuses on the development of new methods.
+The dominant approach is to invent neural network architectures that perform better than existing methods.
+This approach yields diminishing returns, and it becomes increasingly difficult to motivate new model-centric contributions.
 
-Meanwhile, the large language model (LLM) research community has demonstrated that data quality, curation, and augmentation are at least as important as model architecture for achieving strong performance.
-Major efforts such as Dolma~\cite{soldaini2024dolma} and DataComp-LM~\cite{li2024datacomp} focus specifically on building and evaluating training data, and all leading LLM providers invest heavily in data preparation.
-The broader discussion on data-centric AI~\cite{zha2023datacentric} further supports the idea that improving data can be more impactful than improving models.
+Meanwhile, the large language model (LLM) research community has demonstrated that data quality, curation, and augmentation also offer tremendous potential to achieve improved performance.
+Studies such as Dolma~\cite{soldaini2024dolma} and DataComp-LM~\cite{li2024datacomp} focus specifically on constructing and evaluating training data, and LLM providers invest heavily in data preparation.
+The broader discussion within data-centric AI~\cite{zha2023datacentric} also supports the idea that improving data can be highly impactful.
 
-Despite this, the data foundations of trajectory machine learning remain largely unexplored.
+Yet, the data foundation of trajectory machine learning has received relatively little attention.
 This project aims to bring a data-centric perspective to trajectory ML, studying how the quality of training data affects model performance and how it can be systematically improved.
 
 \section*{Background}
 
-Trajectory data records sequences of time-stamped locations of moving objects.
-Two prominent domains are vehicle trajectories collected via GPS and vessel trajectories collected via AIS (Automatic Identification System).
-These data support a range of machine learning tasks, including trajectory prediction~\cite{kong2018hst}, trajectory generation~\cite{wei2024diffrntraj, gong2025stcdm}, travel time estimation~\cite{wang2018tte}, and anomaly detection~\cite{liu2020online}.
+A trajectory is a sequence of points in the form of time-stamped locations that captures the movement of an object.
+Prominent settings include vehicles traveling in road networks and vessels traveling at sea.
+Trajectories support a range of tasks, including location forecasting~\cite{kong2018hst}, location refinement~\cite{wei2024diffrntraj, gong2025stcdm}, travel time estimation~\cite{wang2018tte}, and movement anomaly detection~\cite{liu2020online}.
 
 Current trajectory datasets exhibit several quality issues.
-GPS and AIS signals frequently contain positional drift, duplicated or out-of-order points, and missing segments where the device lost satellite or base-station contact.
-Sampling rates vary widely across devices and providers, so trajectories in the same dataset can range from one point per second to one point per several minutes.
-Most public trajectory datasets are also collected from a single city or maritime region and capture only a narrow set of trip purposes, road types, or vessel maneuvers.
+Trajectories are often characterized by positional drift, duplicated or out-of-order points, and missing missing.
+Sampling rates vary widely across devices and providers, so the interval between points in trajectories in the same dataset, or even between points in a single trajectory, can range from one second to several minutes.
+Most public trajectory datasets are also collected from a single city or maritime region and capture only a narrow set of trip purposes, road types, or vessel behaviors.
 
-These data quality issues directly affect ML model performance, yet existing research almost exclusively focuses on improving model architectures rather than examining or improving the training data.
-There is no established framework for assessing the quality of trajectory datasets with respect to downstream ML tasks, and little work on principled data curation or augmentation for this domain.
+While such data quality issues can affect ML model performance profoundly, existing research targets almost exclusively the improvement of model architectures rather than the improvement of  the data foundation.
+No established framework exists for assessing the quality of trajectory datasets with respect to downstream ML tasks, and little work exists on principled data curation or augmentation for this domain.
 
 \section*{Methodology}
 
-This project investigates the data foundation for trajectory machine learning through three stages: quality assessment, data filtering, and data augmentation.
-The study will be conducted on both vehicle GPS trajectory data and vessel AIS trajectory data, with downstream evaluation on tasks such as trajectory prediction, trajectory generation, and travel time estimation.
+The project aims to investigate the data foundation for trajectory machine learning through three stages: quality assessment, data filtering, and data augmentation.
+The study will be conducted on both vehicle and vessel trajectory data, with downstream evaluation on tasks such as trajectory forecasting, trajectory refinement, and travel time estimation.
 
 \paragraph{Data Quality Assessment.}
-The first stage defines and measures quality dimensions for trajectory data.
-We consider dimensions such as spatial accuracy (positional precision of recorded points), temporal completeness (continuity and regularity of timestamps), geographic coverage (spatial distribution of trajectories), and behavioral diversity (variety of movement patterns and trip types).
-We then evaluate how these dimensions correlate with the performance of ML models on the downstream tasks listed above.
+The first stage defines and measures the quality of different aspects of trajectory data.
+We consider aspects such as spatial accuracy (positional accuracy of recorded points), temporal completeness (temporal continuity and regularity of trajectory points), geographic coverage (spatial distribution of trajectories), and behavioral diversity (variety of movement patterns and trip types).
+We then evaluate how these aspects correlate with the performance of ML models on  downstream tasks.
 The goal is to identify which aspects of data quality matter most for trajectory ML and to establish quantitative metrics for assessing them.
 
 \paragraph{Data Filtering.}
 Building on the quality assessment, the second stage develops filtering and curation strategies to improve existing trajectory datasets.
-This includes removing or correcting low-quality trajectory segments (e.g., those with excessive noise or long temporal gaps) and selecting subsets of data that maximize quality with respect to the identified dimensions.
-The filtered datasets are then used to train ML models, and the impact on downstream task performance is measured to validate the effectiveness of the filtering strategies.
+This includes removing or correcting low-quality trajectory points (e.g., those with excessive noise) and selecting subsets of data that maximize quality with respect to identified aspects.
+The filtered datasets are then used to train ML models, and the impact on downstream task performance is measured to assess the benefits of the filtering strategies.
 
 \paragraph{Data Augmentation.}
-When filtering alone is insufficient, for instance when the original dataset lacks coverage of certain geographic areas or movement patterns, the third stage explores data augmentation through generative methods.
-Prior work has shown that diffusion models can generate realistic trajectories~\cite{wei2024diffrntraj, gong2025stcdm, lin2023origin}.
-This project extends these ideas by targeting augmentation toward specific quality deficiencies identified in the assessment stage, such as generating trajectories for underrepresented regions or scenarios.
-The augmented data is evaluated by its effect on ML model performance, particularly in challenging settings such as cross-city generalization.
+When filtering alone is insufficient, e.g., when a dataset lacks coverage of certain geographic regions or movement patterns, the third stage explores data augmentation through generative methods.
+Prior work  showns that diffusion models can generate realistic trajectories~\cite{wei2024diffrntraj, gong2025stcdm, lin2023origin}.
+The project extends these ideas by targeting augmentation toward specific quality deficiencies identified in the assessment stage, such as generating trajectories for underrepresented regions or scenarios.
+The augmented data is evaluated by observing its effect on ML model performance, particularly in challenging settings such as cross-city generalization.
+
+\paragraph{} The project will involve literature studies, the design and implementation of proposed methods, and the carrying out of experiments to assess the methods. This will involve iterations where the methods are modified. Ample data is already available. It is possible to adjust the project scope by considering fewer or more aspects in each of the three stages.
 
 \bibliographystyle{plainnat}
 \bibliography{references}
